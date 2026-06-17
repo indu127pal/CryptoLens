@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --brand: #06d6a0;
+  --brand-glow: #06d6a040;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  @apply bg-surface text-gray-100 antialiased;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, #06d6a012, transparent);
+  background-attachment: fixed;
+}
+
+/* ── Cards ──────────────────────────────────────────── */
+@layer components {
+  .card {
+    @apply bg-surface-card rounded-2xl border border-surface-border p-5 shadow-card;
+    background: linear-gradient(135deg, #0d122080 0%, #13192980 100%);
+    backdrop-filter: blur(12px);
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-brand/20 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  /* ── Badges ──────────────────────────────────────── */
+  .badge-up {
+    @apply inline-flex items-center gap-0.5 text-up bg-up/10 px-2 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-down {
+    @apply inline-flex items-center gap-0.5 text-down bg-down/10 px-2 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  /* ── Buttons ─────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark active:scale-95 text-black font-semibold px-5 py-2.5 rounded-xl transition-all duration-150 shadow-brand-glow text-sm;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-surface-border hover:bg-surface-hover active:scale-95 px-4 py-2.5 rounded-xl transition-all duration-150 text-sm text-gray-300;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1 text-gray-600 hover:text-down hover:bg-down/10 px-3 py-1.5 rounded-lg transition-all duration-150 text-xs font-medium;
+  }
+
+  /* ── Inputs ──────────────────────────────────────── */
+  .input {
+    @apply w-full bg-surface-elevated border border-surface-border rounded-xl px-4 py-2.5 text-sm text-gray-100 placeholder-gray-600 outline-none transition-all duration-150;
+    @apply focus:border-brand/40 focus:ring-1 focus:ring-brand/20;
+  }
+
+  /* ── Skeleton ────────────────────────────────────── */
+  .skeleton {
+    @apply rounded-lg bg-surface-elevated;
+    background: linear-gradient(90deg, #131929 25%, #1e2535 50%, #131929 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* ── Section headings ────────────────────────────── */
+  .section-title {
+    @apply text-sm font-semibold text-gray-400 uppercase tracking-widest;
+  }
+
+  /* ── Mono numbers ────────────────────────────────── */
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* ── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1e2535; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #2a3348; }
+
+/* ── Table ──────────────────────────────────────────── */
+.data-table th {
+  @apply text-left text-xs text-gray-500 uppercase tracking-wider font-medium pb-3 pr-4;
+}
+.data-table tbody tr {
+  @apply border-b border-surface-border last:border-0 hover:bg-surface-hover cursor-pointer transition-colors;
+}
+.data-table tbody td {
+  @apply py-3.5 pr-4 text-sm;
+}
+
+/* ── Glow ring on logo ──────────────────────────────── */
+.logo-ring {
+  box-shadow: 0 0 0 1px #06d6a030, 0 0 20px #06d6a020;
+}
